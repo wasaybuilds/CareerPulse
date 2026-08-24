@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense, lazy } from 'react';
 import { AuthProvider } from './context/AuthContext';
 import { JobProvider, useJobs } from './context/JobContext';
+import { ResumeProvider } from './context/ResumeContext';
 import { Sidebar } from './components/Sidebar';
 import { TopNav } from './components/TopNav';
 import { KanbanBoard } from './components/KanbanBoard';
@@ -13,6 +14,12 @@ import { SmartPasteModal } from './components/SmartPasteModal';
 import { ShareSummaryModal } from './components/ShareSummaryModal';
 import { ImportExportModal } from './components/ImportExportModal';
 import { AuthModal } from './components/AuthModal';
+import { CVLibraryModal } from './components/CVLibraryModal';
+
+// pdf.js is heavy, so the CV viewer is only fetched once a CV is actually opened
+const CVViewerModal = lazy(() =>
+  import('./components/CVViewerModal').then(m => ({ default: m.CVViewerModal }))
+);
 
 const AppContent: React.FC = () => {
   const { viewMode } = useJobs();
@@ -47,6 +54,10 @@ const AppContent: React.FC = () => {
       <SmartPasteModal />
       <ShareSummaryModal />
       <ImportExportModal />
+      <CVLibraryModal />
+      <Suspense fallback={null}>
+        <CVViewerModal />
+      </Suspense>
     </div>
   );
 };
@@ -55,7 +66,9 @@ export function App() {
   return (
     <AuthProvider>
       <JobProvider>
-        <AppContent />
+        <ResumeProvider>
+          <AppContent />
+        </ResumeProvider>
       </JobProvider>
     </AuthProvider>
   );

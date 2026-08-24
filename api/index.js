@@ -4,6 +4,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import jobRoutes from '../server/routes/jobRoutes.js';
 import authRoutes from '../server/routes/authRoutes.js';
+import resumeRoutes from '../server/routes/resumeRoutes.js';
 
 dotenv.config();
 
@@ -11,7 +12,7 @@ const app = express();
 const MONGODB_URI = process.env.MONGODB_URI;
 
 app.use(cors({ origin: '*' }));
-app.use(express.json({ limit: '10mb' }));
+app.use(express.json({ limit: '25mb' }));
 
 // Cached MongoDB Connection for Serverless Execution
 let cachedDb = null;
@@ -60,5 +61,6 @@ app.use('/api/auth', authRoutes);
 
 // Routes
 app.use('/api/jobs', jobRoutes);
+app.use('/api/resumes', resumeRoutes);
 
 export default app;

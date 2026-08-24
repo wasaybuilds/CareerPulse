@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import type { JobApplication, JobStatus } from '../types/job';
 import { useJobs } from '../context/JobContext';
+import { useResumes } from '../context/ResumeContext';
 import { formatSalary, formatDate, getDaysAgo, STATUS_CONFIG } from '../utils/helpers';
 
 interface JobCardProps {
@@ -18,6 +19,7 @@ interface JobCardProps {
 
 export const JobCard: React.FC<JobCardProps> = ({ job }) => {
   const { setSelectedJob, updateJobStatus, setSharingJob, setIsShareModalOpen } = useJobs();
+  const { openResume } = useResumes();
   const [showMenu, setShowMenu] = useState(false);
 
   // Find next upcoming interview
@@ -196,11 +198,22 @@ export const JobCard: React.FC<JobCardProps> = ({ job }) => {
           {job.dateApplied ? `Applied ${getDaysAgo(job.dateApplied)}` : `Added ${getDaysAgo(job.dateAdded)}`}
         </span>
 
-        {job.resumeVersion && (
+        {job.resumeId ? (
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              openResume(job.resumeId!);
+            }}
+            className="truncate max-w-[110px] text-indigo-600 hover:text-indigo-800 font-semibold hover:underline"
+            title={`Open the CV sent to ${job.company}`}
+          >
+            📄 {job.resumeVersion || 'View CV'}
+          </button>
+        ) : job.resumeVersion ? (
           <span className="truncate max-w-[100px] text-slate-500 font-semibold" title={job.resumeVersion}>
             📄 {job.resumeVersion}
           </span>
-        )}
+        ) : null}
       </div>
 
     </div>

@@ -18,10 +18,12 @@ import {
   Bookmark,
   LogIn,
   LogOut,
-  Shield
+  Shield,
+  FileText
 } from 'lucide-react';
 import { useJobs } from '../context/JobContext';
 import { useAuth } from '../context/AuthContext';
+import { useResumes } from '../context/ResumeContext';
 import type { JobStatus } from '../types/job';
 
 interface SidebarProps {
@@ -45,6 +47,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, setIsOpen }) => {
   } = useJobs();
 
   const { user, isAuthenticated, setIsAuthModalOpen, logout } = useAuth();
+  const { resumes, setIsLibraryOpen } = useResumes();
 
   const stageCounts = {
     wishlist: jobs.filter(j => j.status === 'wishlist').length,
@@ -388,6 +391,18 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, setIsOpen }) => {
               <span>Sign In / Private Account</span>
             </button>
           )}
+
+          <button
+            onClick={() => setIsLibraryOpen(true)}
+            className="w-full py-1.5 px-2.5 rounded-lg bg-slate-850 hover:bg-slate-800 text-slate-200 border border-slate-700/80 text-[11px] font-semibold flex items-center justify-between transition"
+            title="Every CV you have sent"
+          >
+            <span className="flex items-center gap-1.5">
+              <FileText className="w-3.5 h-3.5 text-indigo-400" />
+              <span>CV Library</span>
+            </span>
+            <span className="text-slate-400">{resumes.length}</span>
+          </button>
 
           <div className="flex items-center gap-1.5">
             <button

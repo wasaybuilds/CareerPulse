@@ -1,4 +1,4 @@
-import type { JobApplication, User, AuthResponse } from '../types/job';
+import type { JobApplication, User, AuthResponse, ResumeFile } from '../types/job';
 
 // In production on Vercel, requests to '/api' are handled by the serverless function.
 // In local dev, it connects to localhost:5000 or custom VITE_API_URL.
@@ -145,6 +145,59 @@ export const apiService = {
       headers: getHeaders()
     });
     if (!res.ok) throw new Error('Failed to delete job');
+  },
+
+  // --- CV Library ---
+
+  // List the user's uploaded CVs (metadata only)
+  async getResumes(): Promise<ResumeFile[]> {
+    const res = await fetch(`${API_BASE_URL}/resumes`, {
+      headers: getHeaders(),
+      signal: AbortSignal.timeout(4000)
+    });
+    if (!res.ok) throw new Error('Failed to fetch CV library');
+    return await res.json();
+  },
+
+  // Upload a CV. `data` is a bare base64 string.
+  async uploadResume(resume: Partial<ResumeFile> & { data: string }): Promise<ResumeFile> {
+    const res = await fetch(`${API_BASE_URL}/resumes`, {
+      method: 'POST',
+      headers: getHeaders(),
+      body: JSON.stringify(resume)
+    });
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.error || 'Failed to upload CV');
+    return body;
+  },
+
+  // Fetch a CV including its base64 payload (used when the local cache misses)
+  async getResumeFile(id: string): Promise<ResumeFile & { data: string }> {
+    const res = await fetch(`${API_BASE_URL}/resumes/${id}/file`, {
+      headers: getHeaders(),
+      signal: AbortSignal.timeout(15000)
+    });
+    if (!res.ok) throw new Error('Failed to download CV');
+    return await res.json();
+  },
+
+  // Rename a CV or update its notes
+  async updateResume(id: string, updates: Partial<ResumeFile>): Promise<ResumeFile> {
+    const res = await fetch(`${API_BASE_URL}/resumes/${id}`, {
+      method: 'PUT',
+      headers: getHeaders(),
+      body: JSON.stringify(updates)
+    });
+    if (!res.ok) throw new Error('Failed to update CV');
+    return await res.json();
+  },
+
+  async deleteResume(id: string): Promise<void> {
+    const res = await fetch(`${API_BASE_URL}/resumes/${id}`, {
+      method: 'DELETE',
+      headers: getHeaders()
+    });
+    if (!res.ok) throw new Error('Failed to delete CV');
   },
 
   // Bulk import

@@ -3,6 +3,7 @@ import { X, Briefcase, Sparkles, Star, Loader2 } from 'lucide-react';
 import { useJobs } from '../context/JobContext';
 import type { JobStatus, WorkMode, JobType } from '../types/job';
 import { parseJobDescriptionText } from '../utils/helpers';
+import { CVPicker } from './CVPicker';
 
 export const JobFormModal: React.FC = () => {
   const { isAddModalOpen, setIsAddModalOpen, addJob, setSelectedJob } = useJobs();
@@ -20,6 +21,7 @@ export const JobFormModal: React.FC = () => {
   const [url, setUrl] = useState('');
   const [source, setSource] = useState('LinkedIn');
   const [resumeVersion, setResumeVersion] = useState('');
+  const [resumeId, setResumeId] = useState<string | undefined>(undefined);
   const [keySkillsInput, setKeySkillsInput] = useState('');
   const [jobDescription, setJobDescription] = useState('');
   const [notes, setNotes] = useState('');
@@ -42,6 +44,7 @@ export const JobFormModal: React.FC = () => {
       setUrl('');
       setSource('LinkedIn');
       setResumeVersion('');
+      setResumeId(undefined);
       setKeySkillsInput('');
       setJobDescription('');
       setNotes('');
@@ -81,6 +84,7 @@ export const JobFormModal: React.FC = () => {
         keySkills,
         matchedSkills: [],
         resumeVersion: resumeVersion.trim() || undefined,
+        resumeId,
         interviewRounds: [],
         notes: notes.trim(),
         priority,
@@ -319,16 +323,18 @@ export const JobFormModal: React.FC = () => {
               />
             </div>
 
-            <div>
-              <label className="block font-bold text-slate-700 mb-1">Resume File Tag</label>
-              <input
-                type="text"
-                placeholder="Resume_v2.pdf"
-                value={resumeVersion}
-                onChange={(e) => setResumeVersion(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-900 focus:outline-none focus:border-indigo-500"
-              />
-            </div>
+          </div>
+
+          {/* CV Used - pick from the library or upload the file you actually sent */}
+          <div>
+            <label className="block font-bold text-slate-700 mb-1">CV Used</label>
+            <CVPicker
+              value={resumeId}
+              onChange={(id, label) => {
+                setResumeId(id);
+                setResumeVersion(label || '');
+              }}
+            />
           </div>
 
           {/* Key Skills */}

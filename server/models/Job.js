@@ -84,6 +84,7 @@ const JobSchema = new mongoose.Schema(
     keySkills: [{ type: String, trim: true }],
     matchedSkills: [{ type: String, trim: true }],
     resumeVersion: { type: String },
+    resumeId: { type: String, index: true },
     portfolioLink: { type: String },
     referralContact: ContactSchema,
     recruiterContact: ContactSchema,

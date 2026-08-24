@@ -4,6 +4,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import jobRoutes from './routes/jobRoutes.js';
 import authRoutes from './routes/authRoutes.js';
+import resumeRoutes from './routes/resumeRoutes.js';
 
 dotenv.config();
 
@@ -13,7 +14,7 @@ const MONGODB_URI = process.env.MONGODB_URI;
 
 // Middleware
 app.use(cors({ origin: '*' }));
-app.use(express.json({ limit: '10mb' }));
+app.use(express.json({ limit: '25mb' }));
 
 // Database connection with fallback
 let isDbConnected = false;
@@ -54,6 +55,9 @@ app.use('/api/auth', authRoutes);
 
 // Job Application Routes
 app.use('/api/jobs', jobRoutes);
+
+// CV / Resume Library Routes
+app.use('/api/resumes', resumeRoutes);
 
 // Root greeting
 app.get('/', (req, res) => {

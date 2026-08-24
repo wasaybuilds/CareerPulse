@@ -337,6 +337,7 @@ export const JobProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       keySkills: j.keySkills || [],
       matchedSkills: j.matchedSkills || [],
       resumeVersion: j.resumeVersion,
+      resumeId: j.resumeId,
       portfolioLink: j.portfolioLink,
       referralContact: j.referralContact,
       recruiterContact: j.recruiterContact,

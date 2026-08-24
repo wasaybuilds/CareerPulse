@@ -52,7 +52,8 @@ export interface JobApplication {
   jobDescription: string;
   keySkills: string[];
   matchedSkills: string[];
-  resumeVersion?: string; // e.g. "Resume_Frontend_2026.pdf"
+  resumeVersion?: string; // Display label of the CV used, e.g. "Resume_Frontend_2026.pdf"
+  resumeId?: string; // Links to an uploaded CV in the library
   portfolioLink?: string;
   referralContact?: Contact;
   recruiterContact?: Contact;
@@ -65,6 +66,18 @@ export interface JobApplication {
     status: JobStatus;
     note?: string;
   }[];
+}
+
+/** An uploaded CV kept in the library so you can re-read exactly what you sent. */
+export interface ResumeFile {
+  id: string;
+  userId?: string;
+  label: string; // Friendly name, e.g. "Frontend CV v3"
+  fileName: string; // Original file name on disk
+  mimeType: string;
+  size: number; // bytes
+  notes?: string; // e.g. "Tailored for React roles"
+  uploadedAt: string; // YYYY-MM-DD
 }
 
 export type ViewMode = 'kanban' | 'table' | 'analytics' | 'calendar';
